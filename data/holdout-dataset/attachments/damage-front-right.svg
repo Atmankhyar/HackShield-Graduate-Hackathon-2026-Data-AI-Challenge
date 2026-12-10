@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Vue avant synthetique avec dommage au pare-chocs</title>
+  <desc id="desc">Vehicule vu de face avec le pare-chocs avant enfonce cote droit et le phare avant droit fissure.</desc>
+  <rect width="1200" height="700" fill="#eef3f0"/>
+  <rect y="560" width="1200" height="140" fill="#c9d6cf"/>
+  <path d="M330 520 L330 340 Q345 260 430 250 L770 250 Q855 260 870 340 L870 520 Z" fill="#f7f8f9" stroke="#29443d" stroke-width="12"/>
+  <path d="M410 275 L790 275 L770 345 L430 345 Z" fill="#a9c5d6" stroke="#29443d" stroke-width="8"/>
+  <ellipse cx="400" cy="405" rx="50" ry="28" fill="#fff6cc" stroke="#29443d" stroke-width="6"/>
+  <ellipse cx="800" cy="405" rx="50" ry="28" fill="#fff6cc" stroke="#29443d" stroke-width="6"/>
+  <rect x="320" y="460" width="560" height="70" rx="20" fill="#d9e1e6" stroke="#29443d" stroke-width="10"/>
+  <rect x="360" y="530" width="90" height="60" rx="12" fill="#24302c"/>
+  <rect x="750" y="530" width="90" height="60" rx="12" fill="#24302c"/>
+  <path d="M315 455 L600 455 L600 535 L315 535 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="10" stroke-dasharray="18 12"/>
+  <path d="M345 372 L455 372 L455 438 L345 438 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="8" stroke-dasharray="14 10"/>
+  <text x="55" y="80" font-family="sans-serif" font-size="34" font-weight="700" fill="#29443d">DONNEE SYNTHETIQUE - DOMMAGE AVANT</text>
+  <text x="55" y="125" font-family="sans-serif" font-size="24" fill="#42635b">Zone a analyser : pare-chocs avant et phare avant droit</text>
+</svg>

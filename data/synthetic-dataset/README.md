@@ -7,6 +7,7 @@ This public pack gives teams complete, synthetic insurance cases. It is designed
 - `claims.json`: claim forms and attachment references;
 - `policies.json`: policy, coverage, deductible and effective dates;
 - `contracts/auto-policy-synthetic.md`: contract clauses for the RAG agent;
+- `attachments/`: case-specific documents (an engine repair estimate for `CLM-SYN-004`; the other cases use files from `../sample-claim/`);
 - `expected-results.json`: development labels and expected routing outcomes.
 
 ## Cases

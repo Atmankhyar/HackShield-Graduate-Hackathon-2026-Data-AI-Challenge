@@ -1,0 +1,7 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-004
+Vehicule: modele fictif VC-04
+Nature: panne moteur sans collision
+Zone: moteur (courroie de distribution et pompe a eau)
+Montant total TTC: 3100 EUR
+Date du devis: 2026-11-29

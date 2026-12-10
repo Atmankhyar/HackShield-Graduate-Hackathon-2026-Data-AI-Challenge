@@ -28,7 +28,7 @@
     "policy_id": "POL-SYN-AUTO-004",
     "incident": { "date": "2026-11-28", "type": "mechanical_failure", "description": "Engine failure without a collision." },
     "estimated_amount_eur": 3100,
-    "attachments": ["../sample-claim/repair-estimate.txt"],
+    "attachments": ["attachments/repair-estimate-engine-004.txt"],
     "reported_by": "policyholder"
   }
 ]

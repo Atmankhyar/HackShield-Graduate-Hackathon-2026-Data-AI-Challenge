@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Vue arriere synthetique avec dommage au pare-chocs</title>
+  <desc id="desc">Vehicule vu de l'arriere avec le pare-chocs arriere enfonce et le feu arriere droit casse.</desc>
+  <rect width="1200" height="700" fill="#f3efe9"/>
+  <rect y="560" width="1200" height="140" fill="#d6cfc4"/>
+  <path d="M330 520 L330 330 Q340 250 420 240 L780 240 Q860 250 870 330 L870 520 Z" fill="#f7f8f9" stroke="#4b4033" stroke-width="12"/>
+  <path d="M400 270 L800 270 L780 340 L420 340 Z" fill="#b9c9d3" stroke="#4b4033" stroke-width="8"/>
+  <rect x="350" y="380" width="90" height="50" fill="#e8a33d" stroke="#4b4033" stroke-width="6"/>
+  <rect x="760" y="380" width="90" height="50" fill="#e8a33d" stroke="#4b4033" stroke-width="6"/>
+  <rect x="320" y="460" width="560" height="70" rx="20" fill="#d9e1e6" stroke="#4b4033" stroke-width="10"/>
+  <rect x="360" y="530" width="90" height="60" rx="12" fill="#2f2a24"/>
+  <rect x="750" y="530" width="90" height="60" rx="12" fill="#2f2a24"/>
+  <path d="M600 455 L885 455 L885 535 L600 535 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="10" stroke-dasharray="18 12"/>
+  <path d="M750 370 L860 370 L860 440 L750 440 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="8" stroke-dasharray="14 10"/>
+  <text x="55" y="80" font-family="sans-serif" font-size="34" font-weight="700" fill="#4b4033">DONNEE SYNTHETIQUE - DOMMAGE ARRIERE</text>
+  <text x="55" y="125" font-family="sans-serif" font-size="24" fill="#6b5b49">Zone a analyser : pare-chocs arriere et feu arriere droit</text>
+</svg>

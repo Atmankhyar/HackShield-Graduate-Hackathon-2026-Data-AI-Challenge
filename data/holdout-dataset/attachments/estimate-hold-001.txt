@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-H001
+Vehicule: modele fictif VC-11
+Zone: pare-chocs arriere et feu arriere droit
+Montant total TTC: 2350 EUR
+Date du devis: 2026-09-16

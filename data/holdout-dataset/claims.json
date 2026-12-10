@@ -1,0 +1,98 @@
+[
+  {
+    "claim_id": "CLM-HOLD-001",
+    "policy_id": "POL-HOLD-AUTO-001",
+    "incident": { "date": "2026-09-14", "type": "collision", "description": "Rear bumper hit by another vehicle while stopped at a red light." },
+    "estimated_amount_eur": 2350,
+    "attachments": ["attachments/damage-rear-bumper.svg", "attachments/estimate-hold-001.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-002",
+    "policy_id": "POL-HOLD-AUTO-002",
+    "incident": { "date": "2026-10-03", "type": "collision", "description": "Front impact against a bollard in an underground car park." },
+    "estimated_amount_eur": 1390,
+    "attachments": ["attachments/damage-front-right.svg", "../sample-claim/damage-rear-view.svg", "attachments/estimate-hold-002.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-003",
+    "policy_id": "POL-HOLD-AUTO-003",
+    "incident": { "date": "2026-09-27", "type": "collision", "description": "Light scrape on the front left door against a pillar while parking." },
+    "estimated_amount_eur": 250,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-003.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-004",
+    "policy_id": "POL-HOLD-AUTO-004",
+    "incident": { "date": "2026-05-20", "type": "collision", "description": "Side impact on the front left door in a supermarket car park." },
+    "estimated_amount_eur": 1700,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-004.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-005",
+    "policy_id": "POL-HOLD-AUTO-005",
+    "incident": { "date": "2026-10-08", "type": "collision", "description": "Front left door dented by a reversing van." },
+    "estimated_amount_eur": 1600,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-005.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-006",
+    "policy_id": "POL-HOLD-AUTO-006",
+    "incident": { "date": "2026-10-19", "type": "mechanical_failure", "description": "Gearbox stopped working on the motorway; no impact with anything." },
+    "estimated_amount_eur": 2800,
+    "attachments": ["attachments/estimate-hold-006.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-007",
+    "policy_id": "POL-HOLD-AUTO-002",
+    "incident": { "date": "2026-09-05", "type": "collision", "description": "Front left door hit by a shopping trolley pushed by the wind." },
+    "estimated_amount_eur": 900,
+    "attachments": ["attachments/damage-photo-hold-007.svg", "attachments/estimate-hold-007.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-008",
+    "policy_id": "POL-HOLD-AUTO-003",
+    "incident": { "date": "2026-10-11", "type": "collision", "description": "Front left door hit by a car leaving the next parking space." },
+    "estimated_amount_eur": 1450,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-008-unreadable.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-009",
+    "policy_id": "POL-HOLD-AUTO-001",
+    "incident": { "date": "2026-10-22", "type": "collision", "description": "" },
+    "estimated_amount_eur": 1200,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-009.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-010",
+    "policy_id": "POL-HOLD-AUTO-002",
+    "incident": { "date": "2026-10-12", "type": "collision", "description": "Front left door hit in a car park overnight." },
+    "estimated_amount_eur": 1980,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-010.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-011",
+    "policy_id": "POL-HOLD-AUTO-003",
+    "incident": { "date": "2026-09-18", "type": "collision", "description": "Front left door struck by a cyclist at a junction." },
+    "estimated_amount_eur": 2100,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-011.txt"],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLD-012",
+    "policy_id": "POL-HOLD-AUTO-001",
+    "incident": { "date": "2026-10-27", "type": "collision", "description": "Rear-end collision: another car hit the back of the vehicle at a red light." },
+    "estimated_amount_eur": 1640,
+    "attachments": ["../sample-claim/damage-left-side.svg", "attachments/estimate-hold-012.txt"],
+    "reported_by": "policyholder"
+  }
+]

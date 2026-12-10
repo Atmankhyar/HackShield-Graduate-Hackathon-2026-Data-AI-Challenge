@@ -1,0 +1,533 @@
+{
+  "dataset": "holdout-dataset",
+  "metrics": {
+    "cases": 12,
+    "fully_correct": 0.583,
+    "decision_accuracy": 0.833,
+    "route_accuracy": 0.667,
+    "fraud_risk_accuracy": 0.667,
+    "eligible_amount_accuracy": 0.667,
+    "required_citation_recall": 0.714,
+    "decisions_without_citation": 1,
+    "citation_invalid_errors": 0,
+    "human_review_rate": 0.5,
+    "latency_ms_mean": 1.33,
+    "latency_ms_p95": 3.17,
+    "errors_by_state": {
+      "invalid_input": 2,
+      "extraction_failed": 1
+    },
+    "route_confusion": {
+      "automatic": {
+        "automatic": 5,
+        "human_review": 1,
+        "fraud_review": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 3,
+        "fraud_review": 0
+      },
+      "fraud_review": {
+        "automatic": 1,
+        "human_review": 2,
+        "fraud_review": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "claim_id": "CLM-HOLD-001",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "covered",
+          "got": "covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "amount": {
+          "ok": true,
+          "expected": 1850,
+          "got": 1850.0
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-01",
+            "C-05"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "ev-form-incident-date",
+            "ev-policy-coverage",
+            "ev-policy-period",
+            "ev-image-damage-rear-bumper",
+            "ev-pdf-estimate-amount",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 3.17
+    },
+    {
+      "claim_id": "CLM-HOLD-002",
+      "checks": {
+        "decision": {
+          "ok": false,
+          "expected": "covered",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": false,
+          "expected": "automatic",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": false,
+          "expected": "low",
+          "got": "medium"
+        },
+        "amount": {
+          "ok": false,
+          "expected": 1020,
+          "got": null
+        },
+        "citations": {
+          "ok": false,
+          "expected": [
+            "C-01",
+            "C-05"
+          ],
+          "got": [
+            "C-04",
+            "ev-form-declared-amount",
+            "ev-pdf-estimate-amount"
+          ],
+          "missing": [
+            "C-01",
+            "C-05"
+          ]
+        }
+      },
+      "expected_route": "automatic",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.81
+    },
+    {
+      "claim_id": "CLM-HOLD-003",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "covered",
+          "got": "covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "amount": {
+          "ok": true,
+          "expected": 0,
+          "got": 0.0
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-01",
+            "C-05"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "ev-form-incident-date",
+            "ev-policy-coverage",
+            "ev-policy-period",
+            "ev-image-damage-left-side",
+            "ev-pdf-estimate-amount",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.11
+    },
+    {
+      "claim_id": "CLM-HOLD-004",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "not_covered",
+          "got": "not_covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-01"
+          ],
+          "got": [
+            "ev-form-incident-date",
+            "ev-policy-period",
+            "C-01"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 0.92
+    },
+    {
+      "claim_id": "CLM-HOLD-005",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "not_covered",
+          "got": "not_covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [],
+          "got": [
+            "ev-form-incident-type",
+            "ev-policy-coverage"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.24
+    },
+    {
+      "claim_id": "CLM-HOLD-006",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "not_covered",
+          "got": "not_covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-02"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "C-02"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 0.65
+    },
+    {
+      "claim_id": "CLM-HOLD-007",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": true,
+          "expected": "human_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "unknown",
+          "got": "unknown"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-03"
+          ],
+          "got": [
+            "C-03"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "human_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [
+        "invalid_input"
+      ],
+      "latency_ms": 1.01
+    },
+    {
+      "claim_id": "CLM-HOLD-008",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": true,
+          "expected": "human_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "unknown",
+          "got": "unknown"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-03"
+          ],
+          "got": [
+            "C-03"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "human_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [
+        "extraction_failed"
+      ],
+      "latency_ms": 1.08
+    },
+    {
+      "claim_id": "CLM-HOLD-009",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": true,
+          "expected": "human_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "unknown",
+          "got": "unknown"
+        },
+        "citations": {
+          "ok": false,
+          "expected": [
+            "C-03"
+          ],
+          "got": [],
+          "missing": [
+            "C-03"
+          ]
+        }
+      },
+      "expected_route": "human_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": false,
+      "errors": [
+        "invalid_input"
+      ],
+      "latency_ms": 1.83
+    },
+    {
+      "claim_id": "CLM-HOLD-010",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": false,
+          "expected": "fraud_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": false,
+          "expected": "high",
+          "got": "medium"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-04"
+          ],
+          "got": [
+            "C-04",
+            "ev-form-incident-date",
+            "ev-pdf-estimate-date"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "fraud_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.05
+    },
+    {
+      "claim_id": "CLM-HOLD-011",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": false,
+          "expected": "fraud_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": false,
+          "expected": "high",
+          "got": "medium"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-04"
+          ],
+          "got": [
+            "C-04",
+            "ev-image-damage-left-side",
+            "ev-pdf-estimate-zone"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "fraud_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.08
+    },
+    {
+      "claim_id": "CLM-HOLD-012",
+      "checks": {
+        "decision": {
+          "ok": false,
+          "expected": "undetermined",
+          "got": "covered"
+        },
+        "route": {
+          "ok": false,
+          "expected": "fraud_review",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": false,
+          "expected": "high",
+          "got": "low"
+        },
+        "citations": {
+          "ok": false,
+          "expected": [
+            "C-04"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "ev-form-incident-date",
+            "ev-policy-coverage",
+            "ev-policy-period",
+            "ev-image-damage-left-side",
+            "ev-pdf-estimate-amount",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ],
+          "missing": [
+            "C-04"
+          ]
+        }
+      },
+      "expected_route": "fraud_review",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.07
+    }
+  ]
+}

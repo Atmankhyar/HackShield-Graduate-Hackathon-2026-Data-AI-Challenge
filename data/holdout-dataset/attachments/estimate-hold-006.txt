@@ -1,0 +1,7 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-H006
+Vehicule: modele fictif VC-16
+Nature: panne de boite de vitesses sans collision
+Zone: boite de vitesses
+Montant total TTC: 2800 EUR
+Date du devis: 2026-10-21

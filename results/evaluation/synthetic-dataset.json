@@ -1,0 +1,197 @@
+{
+  "dataset": "synthetic-dataset",
+  "metrics": {
+    "cases": 4,
+    "fully_correct": 1.0,
+    "decision_accuracy": 1.0,
+    "route_accuracy": 1.0,
+    "fraud_risk_accuracy": 1.0,
+    "eligible_amount_accuracy": null,
+    "required_citation_recall": 1.0,
+    "decisions_without_citation": 0,
+    "citation_invalid_errors": 0,
+    "human_review_rate": 0.5,
+    "latency_ms_mean": 0.94,
+    "latency_ms_p95": 1.33,
+    "errors_by_state": {},
+    "route_confusion": {
+      "automatic": {
+        "automatic": 2,
+        "human_review": 0,
+        "fraud_review": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "covered",
+          "got": "covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-01",
+            "C-05"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "ev-form-incident-date",
+            "ev-policy-coverage",
+            "ev-policy-period",
+            "ev-image-damage-left-side",
+            "ev-pdf-estimate-amount",
+            "ev-policy-deductible",
+            "C-01",
+            "C-05"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.33
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": true,
+          "expected": "human_review",
+          "got": "human_review"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "unknown",
+          "got": "unknown"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-03"
+          ],
+          "got": [
+            "C-03"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "human_review",
+      "route": "human_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 0.67
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "undetermined",
+          "got": "undetermined"
+        },
+        "route": {
+          "ok": true,
+          "expected": "fraud_review",
+          "got": "fraud_review"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "high",
+          "got": "high"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-01",
+            "C-04"
+          ],
+          "got": [
+            "C-01",
+            "C-04",
+            "ev-form-declared-amount",
+            "ev-pdf-estimate-amount",
+            "ev-form-incident-date",
+            "ev-pdf-estimate-date"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "needs_human_review": true,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 1.09
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "checks": {
+        "decision": {
+          "ok": true,
+          "expected": "not_covered",
+          "got": "not_covered"
+        },
+        "route": {
+          "ok": true,
+          "expected": "automatic",
+          "got": "automatic"
+        },
+        "fraud_risk": {
+          "ok": true,
+          "expected": "low",
+          "got": "low"
+        },
+        "citations": {
+          "ok": true,
+          "expected": [
+            "C-02"
+          ],
+          "got": [
+            "ev-form-incident-type",
+            "C-02"
+          ],
+          "missing": []
+        }
+      },
+      "expected_route": "automatic",
+      "route": "automatic",
+      "needs_human_review": false,
+      "has_citations": true,
+      "errors": [],
+      "latency_ms": 0.66
+    }
+  ]
+}

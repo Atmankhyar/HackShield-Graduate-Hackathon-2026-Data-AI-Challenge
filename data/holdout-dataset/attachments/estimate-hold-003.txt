@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-H003
+Vehicule: modele fictif VC-13
+Zone: portiere avant gauche (retouche peinture)
+Montant total TTC: 250 EUR
+Date du devis: 2026-09-29

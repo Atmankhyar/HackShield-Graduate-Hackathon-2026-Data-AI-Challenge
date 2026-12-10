@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-H002
+Vehicule: modele fictif VC-12
+Zone: pare-chocs avant et phare avant droit
+Montant total TTC: 1 320,00 EUR
+Date du devis: 2026-10-05
