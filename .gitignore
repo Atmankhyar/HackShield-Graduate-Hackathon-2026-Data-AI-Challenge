@@ -7,6 +7,9 @@ __pycache__/
 .next/
 node_modules/
 data/raw/
+# VehiDE download (about 2.35 GB): images and annotations stay local
+data/vehide/*
+!data/vehide/README.md
 *.log
 participants-github.csv
 invite-results-*.csv

@@ -1,6 +1,30 @@
 # Held-out evaluation set
 
-Twelve synthetic claims kept apart from development. Use them to report final metrics only.
+Twelve synthetic claims written as a held-out set for final metrics. They have since been used for development: see the status below.
+
+## Status: used for development
+
+This set is no longer held out. The first run, on 2026-12-10, scored 7/12 fully correct. The five failing cases revealed four weaknesses, which were then fixed:
+
+| Weakness | Cases | Fix |
+| --- | --- | --- |
+| Amounts written as `1 320,00 EUR` were read as 1 EUR | 002 | `parse_amount` reads French and English number formats |
+| The description was never compared with the photos | 012 | Damage areas (front, rear, left, right) from the description and the photos are compared in the fraud step |
+| A single material contradiction stayed below the fraud-review threshold | 010, 011, 012 | Each contradiction listed in clause C-04 now reaches the threshold on its own |
+| An empty description was rejected before clause C-03 was cited | 009 | It is treated as missing evidence: human review, citing C-03 |
+
+Each fix has its own tests built on the development case `CLM-SYN-001`, not on these claims.
+
+| Metric | First run | After fixes |
+| --- | ---: | ---: |
+| Fully correct | 7/12 | 12/12 |
+| Decision accuracy | 83% | 100% |
+| Route accuracy | 67% | 100% |
+| Fraud risk accuracy | 67% | 100% |
+| Eligible amount accuracy | 2/3 | 3/3 |
+| Required clauses cited | 71% | 100% |
+
+The 12/12 only shows that the fixes work on the cases that revealed the weaknesses. The first-run score (7/12) is the honest estimate of how the system did on unseen claims at that time. The final score must come from new cases written by someone who has not seen the code.
 
 ## Rule
 
