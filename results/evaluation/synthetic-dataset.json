@@ -11,8 +11,10 @@
     "decisions_without_citation": 0,
     "citation_invalid_errors": 0,
     "human_review_rate": 0.5,
-    "latency_ms_mean": 0.94,
-    "latency_ms_p95": 1.33,
+    "latency_ms_mean": 1.1,
+    "latency_ms_p95": 1.97,
+    "model_calls": 0,
+    "model_cost_usd": 0,
     "errors_by_state": {},
     "route_confusion": {
       "automatic": {
@@ -76,7 +78,9 @@
       "needs_human_review": false,
       "has_citations": true,
       "errors": [],
-      "latency_ms": 1.33
+      "latency_ms": 1.97,
+      "model_calls": 0,
+      "model_cost_usd": 0
     },
     {
       "claim_id": "CLM-SYN-002",
@@ -112,7 +116,9 @@
       "needs_human_review": true,
       "has_citations": true,
       "errors": [],
-      "latency_ms": 0.67
+      "latency_ms": 0.77,
+      "model_calls": 0,
+      "model_cost_usd": 0
     },
     {
       "claim_id": "CLM-SYN-003",
@@ -154,7 +160,9 @@
       "needs_human_review": true,
       "has_citations": true,
       "errors": [],
-      "latency_ms": 1.09
+      "latency_ms": 1.07,
+      "model_calls": 0,
+      "model_cost_usd": 0
     },
     {
       "claim_id": "CLM-SYN-004",
@@ -191,7 +199,9 @@
       "needs_human_review": false,
       "has_citations": true,
       "errors": [],
-      "latency_ms": 0.66
+      "latency_ms": 0.6,
+      "model_calls": 0,
+      "model_cost_usd": 0
     }
   ]
 }

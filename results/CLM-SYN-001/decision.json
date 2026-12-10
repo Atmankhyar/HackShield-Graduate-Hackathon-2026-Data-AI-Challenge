@@ -20,6 +20,6 @@
   "confidence": 0.9,
   "explanation": "'collision' is covered under 'collision_damage' (C-01). Eligible amount: 1850 EUR estimate minus 300 EUR deductible = 1550 EUR (C-05).",
   "errors": [],
-  "latency_ms": 3.04,
+  "latency_ms": 1.83,
   "needs_human_review": false
 }

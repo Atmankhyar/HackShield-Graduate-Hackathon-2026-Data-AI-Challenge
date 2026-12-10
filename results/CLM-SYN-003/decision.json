@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 1.0,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "amount_mismatch: declared 9800 EUR but the estimate says 1850 EUR [ev-form-declared-amount, ev-pdf-estimate-amount]",
+    "estimate_before_incident: estimate dated 2026-11-18 is earlier than the incident on 2026-11-25 [ev-form-incident-date, ev-pdf-estimate-date]"
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "C-01",
+    "C-04",
+    "ev-form-declared-amount",
+    "ev-pdf-estimate-amount",
+    "ev-form-incident-date",
+    "ev-pdf-estimate-date"
+  ],
+  "confidence": 0.95,
+  "explanation": "2 contradiction(s) need a fraud review (C-04). This is not an accusation of fraud.",
+  "errors": [],
+  "latency_ms": 1.71,
+  "needs_human_review": true
+}

@@ -1,0 +1,174 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/date",
+      "claim": "The declared incident date is 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/type",
+      "claim": "The declared incident type is 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "The declared estimated amount is 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/description",
+      "claim": "The declared description is \"Engine failure without a collision.\"",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Engine failure without a collision.",
+        "areas": []
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004/coverage",
+      "claim": "Policy POL-SYN-AUTO-004 covers: third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004/effective_dates",
+      "claim": "Policy POL-SYN-AUTO-004 is active from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004/deductible_eur",
+      "claim": "The policy deductible is 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 0.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate-engine-004.txt#Montant total TTC",
+      "claim": "The repair estimate total is 3100 EUR including VAT.",
+      "confidence": 0.95,
+      "attributes": {
+        "amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate-engine-004.txt#Date du devis",
+      "claim": "The repair estimate is dated 2026-11-29.",
+      "confidence": 0.95,
+      "attributes": {
+        "estimate_date": "2026-11-29"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate-engine-004.txt#Zone",
+      "claim": "The repair estimate covers: moteur (courroie de distribution et pompe a eau).",
+      "confidence": 0.9,
+      "attributes": {
+        "zones": [],
+        "areas": [],
+        "text": "moteur (courroie de distribution et pompe a eau)"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "claim": "C-02 (Mechanical failure): Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "query": "mechanical failure covered",
+        "matched_words": 2
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "query": "deductible",
+        "matched_words": 1
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "query": "missing evidence",
+        "matched_words": 2
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "title": "Fraud review",
+        "query": "fraud review contradictions",
+        "matched_words": 3
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "missing_evidence: no image shows the damage"
+    ]
+  }
+}

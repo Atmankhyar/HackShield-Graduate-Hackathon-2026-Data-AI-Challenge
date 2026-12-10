@@ -23,16 +23,6 @@
       }
     },
     {
-      "evidence_id": "ev-form-incident-description",
-      "source_type": "form",
-      "source_ref": "claims.json#CLM-SYN-001/incident/description",
-      "claim": "The declared description is \"Lateral impact while parking.\"",
-      "confidence": 1.0,
-      "attributes": {
-        "description": "Lateral impact while parking."
-      }
-    },
-    {
       "evidence_id": "ev-form-declared-amount",
       "source_type": "form",
       "source_ref": "claims.json#CLM-SYN-001/estimated_amount_eur",
@@ -40,6 +30,20 @@
       "confidence": 1.0,
       "attributes": {
         "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-001/incident/description",
+      "claim": "The declared description is \"Lateral impact while parking.\"",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Lateral impact while parking.",
+        "areas": [
+          "left",
+          "right"
+        ]
       }
     },
     {
@@ -88,6 +92,9 @@
         "zones": [
           "front_left_door"
         ],
+        "areas": [
+          "left"
+        ],
         "method": "svg-description-stub"
       }
     },
@@ -121,6 +128,10 @@
         "zones": [
           "front_left_door",
           "front_left_fender"
+        ],
+        "areas": [
+          "front",
+          "left"
         ],
         "text": "aile avant gauche et portiere avant gauche"
       }
