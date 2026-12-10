@@ -25,7 +25,9 @@ ErrorState = Literal[
 class Incident(BaseModel):
     date: dt.date
     type: str
-    description: str = Field(min_length=1)
+    # May be empty or absent: clause C-03 treats a missing description as
+    # missing evidence (human review), not as an invalid claim.
+    description: str = ""
 
 
 class ClaimForm(BaseModel):

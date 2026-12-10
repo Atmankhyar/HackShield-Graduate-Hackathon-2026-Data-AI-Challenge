@@ -8,14 +8,22 @@ import datetime as dt
 
 from .models import Evidence, FraudAssessment
 
-WEIGHTS = {
-    "amount_mismatch": 0.4,
-    "estimate_before_incident": 0.4,
-    "damage_zone_mismatch": 0.3,
-}
-AMOUNT_TOLERANCE = 0.10  # allowed gap between declared amount and estimate
-LOW_RISK_BELOW = 0.3
 REVIEW_THRESHOLD = 0.5  # at or above this score, the claim goes to fraud review
+LOW_RISK_BELOW = 0.3
+AMOUNT_TOLERANCE = 0.10  # allowed gap between declared amount and estimate
+
+# Every signal below is a material contradiction between the declared date,
+# the description, the repair estimate and the photos. Clause C-04 says each
+# one requires a fraud review, so each weight alone reaches REVIEW_THRESHOLD.
+# The weights are equal because no labelled data exists yet to calibrate them.
+# A weaker indicator (one that should only count in combination) would get a
+# weight below the threshold.
+WEIGHTS = {
+    "amount_mismatch": 0.5,
+    "estimate_before_incident": 0.5,
+    "damage_zone_mismatch": 0.5,
+    "description_photo_mismatch": 0.5,
+}
 
 
 def assess(evidences: list[Evidence]) -> FraudAssessment:
@@ -52,6 +60,19 @@ def assess(evidences: list[Evidence]) -> FraudAssessment:
         signals.append((
             "damage_zone_mismatch",
             f"photos show {sorted(image_zones)} but the estimate repairs {sorted(estimate_zones)} [{ids}]",
+        ))
+
+    # Compared by area (front, rear, left, right): descriptions rarely name the exact part.
+    description = ev.get("ev-form-incident-description")
+    declared_areas = set(description.attributes.get("areas", [])) if description else set()
+    photos = [e for e in evidences if e.source_type == "image" and e.attributes.get("areas")]
+    photo_areas = {area for e in photos for area in e.attributes["areas"]}
+    if declared_areas and photo_areas and not declared_areas & photo_areas:
+        ids = ", ".join([description.evidence_id, *(e.evidence_id for e in photos)])
+        signals.append((
+            "description_photo_mismatch",
+            f"the description points to {sorted(declared_areas)} but the photos show damage "
+            f"on {sorted(photo_areas)} [{ids}]",
         ))
 
     score = min(1.0, sum(WEIGHTS[code] for code, _ in signals))

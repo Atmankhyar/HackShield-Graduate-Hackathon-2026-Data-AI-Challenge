@@ -28,9 +28,12 @@ FIELDS = {
 def evaluate(dataset_dir: Path) -> dict:
     dataset = load_dataset(dataset_dir)
     expected_all = json.loads((dataset_dir / "expected-results.json").read_text(encoding="utf-8"))
+    if not expected_all:
+        raise SystemExit(f"{dataset_dir / 'expected-results.json'} has no labelled case yet")
     rows = []
     for expected in expected_all:
-        decision, _ = run_claim(expected["claim_id"], dataset)
+        decision, store = run_claim(expected["claim_id"], dataset)
+        model_calls = [e for e in (store.evidences if store else []) if e.attributes.get("method") == "claude-vision"]
         rows.append({
             "claim_id": expected["claim_id"],
             "checks": _checks(expected, decision),
@@ -40,6 +43,8 @@ def evaluate(dataset_dir: Path) -> dict:
             "has_citations": bool(decision.citations),
             "errors": [e.state for e in decision.errors],
             "latency_ms": decision.latency_ms,
+            "model_calls": len(model_calls),
+            "model_cost_usd": sum(e.attributes.get("cost_usd") or 0 for e in model_calls),
         })
     return {"dataset": dataset_dir.name, "metrics": _metrics(rows), "cases": rows}
 
@@ -84,6 +89,9 @@ def _metrics(rows: list[dict]) -> dict:
         "human_review_rate": round(sum(r["needs_human_review"] for r in rows) / n, 3),
         "latency_ms_mean": round(sum(latencies) / n, 2),
         "latency_ms_p95": latencies[math.ceil(0.95 * n) - 1],
+        # Calls to the vision model (real photos only; the synthetic SVGs cost nothing).
+        "model_calls": sum(r["model_calls"] for r in rows),
+        "model_cost_usd": round(sum(r["model_cost_usd"] for r in rows), 4),
         "errors_by_state": dict(Counter(s for r in rows for s in r["errors"])),
         "route_confusion": confusion,
     }

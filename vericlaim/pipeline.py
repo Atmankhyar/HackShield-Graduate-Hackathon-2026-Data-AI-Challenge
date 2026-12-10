@@ -11,7 +11,7 @@ from .arbiter import decide
 from .citations import enforce_citations
 from .contract import clause_evidence, policy_evidence
 from .data import Dataset, load_dataset
-from .models import AgentError, ClaimForm, Decision, EvidenceStore, PipelineError
+from .models import AgentError, ClaimForm, Decision, Evidence, EvidenceStore, PipelineError
 
 
 def run_claim(claim_id: str, dataset: Dataset | None = None) -> tuple[Decision, EvidenceStore | None]:
@@ -39,7 +39,7 @@ def process_claim(raw_claim: dict, dataset: Dataset) -> tuple[Decision, Evidence
     evidences = form_agent(claim) + policy_evidence(policy)
     for attachment in claim.attachments:
         try:
-            evidences += analyze_attachment((dataset.path / attachment).resolve())
+            evidences += _with_unique_ids(analyze_attachment((dataset.path / attachment).resolve()), evidences)
         except AgentError as err:
             errors.append(PipelineError(
                 state=err.state, stage=f"attachment {Path(attachment).name}", message=str(err)))
@@ -61,6 +61,23 @@ def process_claim(raw_claim: dict, dataset: Dataset) -> tuple[Decision, Evidence
         "latency_ms": _elapsed_ms(start),
     })
     return decision, store
+
+
+def _with_unique_ids(new: list[Evidence], existing: list[Evidence]) -> list[Evidence]:
+    """Suffix evidence ids that are already taken.
+
+    A second repair estimate gets ev-pdf-estimate-amount-2, the same photo
+    attached twice gets ev-image-...-2, and so on.
+    """
+    taken = {e.evidence_id for e in existing}
+    result = []
+    for evidence in new:
+        evidence_id, n = evidence.evidence_id, 2
+        while evidence_id in taken:
+            evidence_id, n = f"{evidence.evidence_id}-{n}", n + 1
+        taken.add(evidence_id)
+        result.append(evidence.model_copy(update={"evidence_id": evidence_id}))
+    return result
 
 
 def _rejected(claim_id: str, message: str, start: float) -> Decision:

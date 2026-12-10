@@ -1,2 +1,4 @@
 pydantic>=2.7
 pytest>=8
+# Vision agent for real photos (optional: without it, photos go to a human)
+anthropic>=2.20,<3

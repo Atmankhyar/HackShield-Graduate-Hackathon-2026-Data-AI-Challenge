@@ -59,12 +59,15 @@ def decide(store: EvidenceStore) -> Decision:
                      f"{len(fraud.signals)} contradiction(s) need a fraud review (C-04). "
                      "This is not an accusation of fraud.")
 
-    # 5. Missing evidence or minor issues: a human reviews (C-03).
+    # 5. Missing evidence (C-03) or other issues: a human reviews.
     issues = store.consistency.issues
     if store.consistency.status != "consistent":
-        missing = any(issue.startswith("missing_evidence") for issue in issues)
+        missing = [i for i in issues if i.startswith("missing_evidence")]
+        # Missing-evidence issues name ids that do not exist, so cite only the others.
+        others = [i for i in issues if not i.startswith("missing_evidence")]
+        citations = (["C-03"] if missing else []) + (["C-04"] if fraud.signals else [])
         return _make(store, "undetermined", "human_review",
-                     ["C-03"] if missing else ["C-04", *signal_ids],
+                     citations + _evidence_ids_in(others),
                      "Evidence is incomplete or ambiguous: " + "; ".join(issues),
                      fraud_risk="unknown" if missing else None)
 
